@@ -42,7 +42,7 @@ export function usePreferredStore(): Store | null {
   return useSyncExternalStore(noop, detectStore, () => null);
 }
 
-export function StoreButton({ store, location, dark = true }: { store: Store; location: string; dark?: boolean }) {
+export function StoreButton({ store, location, large = false }: { store: Store; location: string; large?: boolean }) {
   const { small, logo: Logo } = COPY[store];
   return (
     <a
@@ -50,14 +50,16 @@ export function StoreButton({ store, location, dark = true }: { store: Store; lo
       target="_blank"
       rel="noopener"
       data-location={location}
-      className={`inline-flex h-14 items-center gap-2.5 rounded-xl border px-3 sm:min-w-44 sm:gap-3 sm:px-5 shadow-lg shadow-black/20 transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
-        dark ? 'border-white/25 bg-black text-white' : 'border-black/10 bg-white text-black'
+      className={`inline-flex items-center rounded-xl border shadow-lg shadow-black/20 transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
+        large
+          ? 'h-18 w-full justify-center gap-4 border-white bg-white px-6 text-black sm:w-auto'
+          : 'h-14 gap-2.5 border-white/25 bg-black px-3 text-white sm:min-w-44 sm:gap-3 sm:px-5'
       }`}
     >
       <Logo />
       <span className="flex flex-col leading-none">
-        <span className="text-[11px] font-semibold opacity-80">{small}</span>
-        <span className="text-lg font-black tracking-tight whitespace-nowrap sm:text-xl">{STORES[store].label}</span>
+        <span className={`font-semibold opacity-80 ${large ? 'text-sm' : 'text-[11px]'}`}>{small}</span>
+        <span className={`font-black tracking-tight whitespace-nowrap ${large ? 'text-2xl' : 'text-lg sm:text-xl'}`}>{STORES[store].label}</span>
       </span>
     </a>
   );
@@ -65,11 +67,11 @@ export function StoreButton({ store, location, dark = true }: { store: Store; lo
 
 export function StoreButtons({
   location,
-  dark = true,
+  large = false,
   className = '',
 }: {
   location: string;
-  dark?: boolean;
+  large?: boolean;
   className?: string;
 }) {
   const preferred = usePreferredStore();
@@ -77,7 +79,7 @@ export function StoreButtons({
   return (
     <div className={`flex flex-wrap gap-2.5 sm:gap-3 ${className}`}>
       {order.map((s) => (
-        <StoreButton key={s} store={s} location={location} dark={dark} />
+        <StoreButton key={s} store={s} location={location} large={large} />
       ))}
     </div>
   );

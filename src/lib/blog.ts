@@ -77,5 +77,30 @@ export function getAllPosts(): PostMeta[] {
       };
     })
     .filter((p): p is PostMeta => p !== null)
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+export const POSTS_PER_PAGE = 12;
+
+export function getPageCount(): number {
+  return Math.max(1, Math.ceil(getAllPostSlugs().length / POSTS_PER_PAGE));
+}
+
+export function formatDate(date: string): string {
+  if (!date) return "";
+  return new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+// The first topic whose tags match a post gives it its name and color, so the most specific come first.
+const TOPICS = [
+  { name: "Sleep", color: "#33276b", tags: ["Sleep"] },
+  { name: "Focus", color: "#86305a", tags: ["Focus", "Productivity", "Study", "Writing"] },
+  { name: "Anxiety", color: "#5b4796", tags: ["Anxiety", "Anxiety Support", "Overwhelm"] },
+  { name: "Stress", color: "#9a4327", tags: ["Stress", "Stress Relief", "Work Stress", "Work", "Work Wellbeing", "Burnout"] },
+  { name: "Beginners", color: "#2c6049", tags: ["Beginners", "Habits", "Meditation Habit", "Guide", "Benefits"] },
+  { name: "Breathing", color: "#2b5677", tags: ["Breathing"] },
+];
+
+export function getTopic(tags: string[]): { name: string; color: string } {
+  return TOPICS.find((topic) => topic.tags.some((tag) => tags.includes(tag))) ?? { name: "Meditation", color: "#5b4796" };
 }

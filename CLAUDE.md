@@ -32,6 +32,7 @@ src/
   app/              # Next.js App Router pages and layouts
     blog/
       [slug]/       # Dynamic blog post route (renders MDX)
+      page/[page]/  # Blog pages 2 and up (12 posts each)
       page.tsx      # Blog index page
     page.tsx        # Home page
     layout.tsx      # Root layout with Nav and Footer
@@ -41,7 +42,11 @@ src/
   components/       # Reusable React components
     Nav.tsx
     Footer.tsx
-    BlogCard.tsx    # Card component for blog listings
+    BlogIndex.tsx   # Blog listing with page numbers, shared by /blog and /blog/page/[page]
+    BlogCard.tsx    # Card component for blog listings, colored by topic
+    AppCta.tsx      # Download banner inside posts; replaces the store-link quotes in the MDX
+    DownloadBand.tsx # Closing download section
+    Scene.tsx       # Puppy in the sun, hills and sparkles
     BreathingDemo.tsx   # Home page breathing demo; exercises in lib/exercises.ts match the app
     StoreButtons.tsx    # App Store and Google Play badges
     StickyCta.tsx       # Download bar on phones
