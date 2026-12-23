@@ -120,3 +120,7 @@ TypeScript is configured with `@/*` → `src/*` path alias. Use `import { Nav } 
 
 ## App Store Links
 Links to the iOS and Android apps can be found in src/constants.ts
+
+## Analytics
+
+Pageviews and `store_click` events (`store`, `location`: nav, page, post or footer) go through `/api/e` to fiveam-api. Nothing is sent unless `FIVEAM_EVENTS_KEY` (Sumaya's `events_key` in fiveam-api's `apps` table) and `VISITOR_HASH_SECRET` (`openssl rand -hex 32`) are set. Set both in Vercel for Production only. `src/app/privacy/page.tsx` describes what is collected, so keep it in step.

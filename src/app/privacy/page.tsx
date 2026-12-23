@@ -59,7 +59,14 @@ export default function PrivacyPage() {
           </p>
 
           <h2>This website</h2>
-          <p>This website doesn’t use analytics or cookies.</p>
+          <p>
+            This website uses our own analytics, with no cookies. We record the
+            pages viewed, the site or campaign link that brought you here, your
+            country and store buttons clicked. To count visitors, we turn your
+            IP address and browser type into a code that changes every day. We
+            store the code with these records, but not your IP address. We use
+            this to improve the site. It is not used for advertising.
+          </p>
 
           <h2>Advertising</h2>
           <p>Sumaya has no ads and no advertising trackers.</p>
