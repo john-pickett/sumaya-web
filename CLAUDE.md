@@ -42,7 +42,10 @@ src/
     Nav.tsx
     Footer.tsx
     BlogCard.tsx    # Card component for blog listings
-    DownloadButtons.tsx
+    BreathingDemo.tsx   # Home page breathing demo; exercises in lib/exercises.ts match the app
+    StoreButtons.tsx    # App Store and Google Play badges
+    StickyCta.tsx       # Download bar on phones
+    Phone.tsx           # Phone frame for screenshots
   lib/
     blog.ts         # Blog utilities: reading posts, parsing metadata
   config/
@@ -123,4 +126,4 @@ Links to the iOS and Android apps can be found in src/constants.ts
 
 ## Analytics
 
-Pageviews and `store_click` events (`store`, `location`: nav, page, post or footer) go through `/api/e` to fiveam-api. Nothing is sent unless `FIVEAM_EVENTS_KEY` (Sumaya's `events_key` in fiveam-api's `apps` table) and `VISITOR_HASH_SECRET` (`openssl rand -hex 32`) are set. Set both in Vercel for Production only. `src/app/privacy/page.tsx` describes what is collected, so keep it in step.
+Pageviews, `demo_started` and `demo_finished` (`exercise`), and `store_click` (`store`, `location`: a link's `data-location`, or else nav, post, footer or page) go through `/api/e` to fiveam-api. Nothing is sent unless `FIVEAM_EVENTS_KEY` (Sumaya's `events_key` in fiveam-api's `apps` table) and `VISITOR_HASH_SECRET` (`openssl rand -hex 32`) are set. Set both in Vercel for Production only. `src/app/privacy/page.tsx` describes what is collected, so keep it in step.

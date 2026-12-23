@@ -1,334 +1,218 @@
-import Image from "next/image";
 import type { Metadata } from "next";
-import DownloadButtons from "@/components/DownloadButtons";
+import Image from "next/image";
+import Link from "next/link";
+
+import BreathingDemo from "@/components/BreathingDemo";
+import { Phone } from "@/components/Phone";
+import { StickyCta } from "@/components/StickyCta";
+import { StoreButtons } from "@/components/StoreButtons";
 
 export const metadata: Metadata = {
-  title: "Sumaya — Your Pocket of Peace",
+  title: { absolute: "Sumaya: Free Meditation Timer & Breathing Exercises" },
   description:
-    "Sumaya is a free meditation and breathing exercise app for iOS and Android. Five science-backed techniques matched to how you feel, a meditation timer, and a journey calendar to track your habit.",
+    "Sumaya is a free meditation and breathing exercise app for iPhone and Android. Five breathing exercises matched to how you feel, a simple meditation timer, and a calendar to track your habit.",
+  alternates: { canonical: "/" },
 };
 
-const BREATHING_EXERCISES = [
+const TABS = [
   {
-    name: "Box Breathing",
-    emotion: "Feeling stressed or overwhelmed?",
-    description:
-      "Equal 4-count inhale, hold, exhale, and hold — a Navy SEAL favorite for staying calm under pressure.",
-    color: "#5B8DB8",
-    bg: "#EBF3F9",
+    title: "Meditate",
+    body: "Set a timer from 2 to 30 minutes and sit. Soft chimes keep you company, and a fanfare marks the end.",
+    src: "/app-screens/meditate.png",
+    alt: "Sumaya’s meditation timer with 4:56 left",
   },
   {
-    name: "4-7-8 Breathing",
-    emotion: "Feeling anxious or restless?",
-    description:
-      "Inhale 4, hold 7, exhale 8 — activates your parasympathetic nervous system to quiet a racing mind.",
-    color: "#7B68B5",
-    bg: "#F0EDFB",
+    title: "Breathe",
+    body: "Say how you feel and get an exercise to match. The shape on screen shows you when to breathe.",
+    src: "/app-screens/breathing.png",
+    alt: "Sumaya asking “How are you feeling?” with a breathing exercise for each mood",
   },
   {
-    name: "Coherent Breathing",
-    emotion: "Feeling sad or low?",
-    description:
-      "A slow, balanced 5-5 breath pattern that stabilizes your heart rate and lifts your baseline mood.",
-    color: "#6BAE8E",
-    bg: "#EAF5EF",
-  },
-  {
-    name: "Physiological Sigh",
-    emotion: "Feeling panicked?",
-    description:
-      "A double-inhale followed by a long exhale — scientifically shown to reduce acute stress in seconds.",
-    color: "#E07B5A",
-    bg: "#FAF0EB",
-  },
-  {
-    name: "Energizing Breath",
-    emotion: "Feeling tired or foggy?",
-    description:
-      "Rapid rhythmic breathing that increases oxygen flow and gives you a natural energy boost.",
-    color: "#C49A10",
-    bg: "#FDF8E7",
+    title: "Journey",
+    body: "See every session on a calendar, keep a streak going and notice how you usually feel afterward.",
+    src: "/app-screens/history.png",
+    alt: "Sumaya’s Journey calendar with a completed breathing session",
   },
 ];
 
-const FEATURES = [
+const GUIDE = [
   {
-    emoji: "🧘",
-    title: "Meditate",
-    description:
-      "Sit for 2 to 30 minutes. A gentle timer with a soothing chime marks the end of your session. Track your streak and build a daily habit.",
+    title: "Sit however you like",
+    body: "You don’t need to sit cross-legged on the floor. A chair is fine, as long as your spine is upright and you’re comfortable.",
   },
   {
-    emoji: "🌬️",
-    title: "Breathe",
-    description:
-      "Five science-backed breathing techniques, each matched to a specific emotion. Just tell Sumaya how you feel and it guides the rest.",
+    title: "Your mind will wander",
+    body: "That’s not a failure, it’s the whole game. The moment you notice you’ve drifted off, that noticing is the meditation.",
   },
   {
-    emoji: "🗺️",
-    title: "Journey",
-    description:
-      "A calendar of your practice. See every meditation and breathing session, your longest streak, and how your mood tends to shift after each session.",
+    title: "Little and often wins",
+    body: "Five minutes every day will change you more than forty-five minutes once a week. Think of it like brushing your teeth.",
   },
+];
+
+const FAQ = [
+  { q: "Is Sumaya free?", a: "Yes. There are no ads, no subscription and no account to create." },
+  { q: "I’ve never meditated. Where do I start?", a: "Start with the 2-minute timer. The app includes a plain-language guide that covers how to sit, what to focus on and what to do when your mind wanders." },
+  { q: "Which breathing exercise should I use?", a: "Tell Sumaya how you feel and it suggests one: Box Breathing for stress, 4-7-8 for anxiety, Coherent Breathing for low moods, the Physiological Sigh for panic and Energizing Breath for tiredness." },
+  { q: "Does it work without an internet connection?", a: "Yes. The timer, breathing exercises and your history all work offline." },
+  { q: "What happens to my mood check-ins?", a: "They stay on your phone. We never receive how you say you feel after a session." },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* ── Hero ────────────────────────────────────────────────── */}
-      <section className="bg-[#F7F5F2] py-20 md:py-28 overflow-hidden">
-        <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12 md:gap-16">
-          <div className="flex-1 flex flex-col gap-6">
-            <div className="inline-flex items-center gap-2 bg-[#7B68B5]/10 text-[#7B68B5] text-sm font-semibold px-3 py-1.5 rounded-full w-fit">
-              <span>Free · No account required</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#1A1A2E] leading-tight tracking-tight">
-              Your pocket{" "}
-              <span className="text-[#7B68B5]">of peace.</span>
-            </h1>
-            <p className="text-lg text-[#6F6B66] leading-relaxed max-w-md">
-              Meditation and breathing exercises for everyday life. Find calm
-              anywhere — whether you have 2 minutes or 30.
-            </p>
-            <DownloadButtons size="lg" />
-          </div>
-
-          {/* App screenshot */}
-          <div className="flex-shrink-0 relative">
-            <div className="absolute inset-0 bg-[#7B68B5]/10 rounded-full blur-3xl scale-110" />
-            <Image
-              src="/app-screens/meditate.png"
-              alt="Sumaya meditation timer screen"
-              width={260}
-              height={560}
-              className="relative rounded-[40px] shadow-2xl border border-[#E7E1D8]"
-              priority
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── Features Overview ───────────────────────────────────── */}
-      <section className="bg-[#FFFDF9] py-20 border-y border-[#E7E1D8]">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A2E] mb-4">
-              Everything you need to feel better
-            </h2>
-            <p className="text-[#6F6B66] text-lg max-w-xl mx-auto">
-              Three tools, one simple app. No subscriptions, no sign-ups, no
-              clutter.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {FEATURES.map((f) => (
-              <div
-                key={f.title}
-                className="bg-[#F7F5F2] rounded-2xl p-7 border border-[#E7E1D8]"
-              >
-                <div className="text-4xl mb-4">{f.emoji}</div>
-                <h3 className="text-lg font-bold text-[#1A1A2E] mb-2">
-                  {f.title}
-                </h3>
-                <p className="text-[#6F6B66] text-sm leading-relaxed">
-                  {f.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Breathing Exercises ─────────────────────────────────── */}
-      <section className="bg-[#1A1A2E] py-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Breathe through what you feel
-            </h2>
-            <p className="text-white/60 text-lg max-w-xl mx-auto">
-              Each technique is matched to an emotional state. Tell Sumaya how
-              you feel — it guides the rest.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
-            {BREATHING_EXERCISES.map((ex) => (
-              <div
-                key={ex.name}
-                className="rounded-2xl p-6 border"
-                style={{
-                  backgroundColor: ex.bg,
-                  borderColor: ex.color + "33",
-                }}
-              >
-                <div
-                  className="w-3 h-3 rounded-full mb-4"
-                  style={{ backgroundColor: ex.color }}
-                />
-                <p
-                  className="text-xs font-semibold uppercase tracking-wider mb-1"
-                  style={{ color: ex.color }}
-                >
-                  {ex.emotion}
-                </p>
-                <h3 className="text-base font-bold text-[#1A1A2E] mb-2">
-                  {ex.name}
-                </h3>
-                <p className="text-sm text-[#6F6B66] leading-relaxed">
-                  {ex.description}
-                </p>
-              </div>
-            ))}
-
-            {/* App screenshot card */}
-            <div className="rounded-2xl overflow-hidden border border-white/10 flex items-center justify-center bg-[#7B68B5]/20 py-8">
-              <Image
-                src="/app-screens/breathing.png"
-                alt="Breathing exercise selection screen"
-                width={200}
-                height={400}
-                className="rounded-3xl shadow-xl"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Journey Tracking ────────────────────────────────────── */}
-      <section className="bg-[#F7F5F2] py-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
-            {/* Screenshot */}
-            <div className="flex-shrink-0">
-              <Image
-                src="/app-screens/history.png"
-                alt="Journey calendar screen showing session history"
-                width={260}
-                height={540}
-                className="rounded-[40px] shadow-2xl border border-[#E7E1D8]"
-              />
-            </div>
-
-            <div className="flex flex-col gap-6 flex-1">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A2E] leading-tight">
-                Watch your habit grow
-              </h2>
-              <p className="text-[#6F6B66] text-lg leading-relaxed">
-                The Journey tab is a full picture of your practice. Every
-                session leaves a mark on the calendar — green for meditation,
-                amber for breathing.
-              </p>
-
-              <div className="flex flex-col gap-4">
-                {[
-                  {
-                    icon: "🔥",
-                    label: "Streak tracking",
-                    detail:
-                      "Current and best streak, so you can keep the momentum going.",
-                  },
-                  {
-                    icon: "📅",
-                    label: "Session calendar",
-                    detail:
-                      "A month-view calendar with color-coded dots for every session.",
-                  },
-                  {
-                    icon: "😊",
-                    label: "Mood trends",
-                    detail:
-                      "Log how you feel after each session and see your most common post-practice mood.",
-                  },
-                ].map((item) => (
-                  <div key={item.label} className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-[#FFFDF9] border border-[#E7E1D8] rounded-xl flex items-center justify-center flex-shrink-0 text-xl">
-                      {item.icon}
-                    </div>
-                    <div>
-                      <p className="font-semibold text-[#1A1A2E]">
-                        {item.label}
-                      </p>
-                      <p className="text-sm text-[#6F6B66] leading-relaxed">
-                        {item.detail}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── How to Meditate teaser ──────────────────────────────── */}
-      <section className="bg-[#FFFDF9] border-y border-[#E7E1D8] py-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center gap-12">
-            <div className="flex-1">
-              <p className="text-[#7B68B5] text-sm font-semibold uppercase tracking-widest mb-3">
-                Built-in guide
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A2E] mb-4 leading-tight">
-                New to meditation?
-                <br />
-                We&apos;ve got you.
-              </h2>
-              <p className="text-[#6F6B66] text-lg leading-relaxed max-w-md">
-                Sumaya includes a plain-language guide that explains exactly
-                what to do — from how to sit, to what to focus on, to why your
-                mind wandering is actually a feature, not a bug.
-              </p>
-            </div>
-
-            <div className="flex-1 flex flex-col gap-3">
-              {[
-                "Getting Comfortable",
-                "What to Focus On",
-                "When Your Mind Wanders",
-                "Dealing With Interruptions",
-                "How Long to Sit",
-                "A Few Other Things Worth Knowing",
-              ].map((topic, i) => (
-                <div
-                  key={topic}
-                  className="flex items-center gap-3 bg-[#F7F5F2] rounded-xl px-4 py-3 border border-[#E7E1D8]"
-                >
-                  <span className="w-6 h-6 rounded-full bg-[#7B68B5]/10 text-[#7B68B5] text-xs font-bold flex items-center justify-center flex-shrink-0">
-                    {i + 1}
-                  </span>
-                  <span className="text-sm font-medium text-[#1A1A2E]">
-                    {topic}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Download CTA ────────────────────────────────────────── */}
-      <section className="bg-[#1A1A2E] py-24">
-        <div className="max-w-5xl mx-auto px-6 text-center flex flex-col items-center gap-8">
-          <Image
-            src="/icon.png"
-            alt="Sumaya"
-            width={80}
-            height={80}
-            className="rounded-2xl shadow-xl"
-          />
+      {/* Hero */}
+      <section className="sky relative isolate overflow-hidden text-white">
+        <Sparkles />
+        <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 pt-14 pb-32 md:grid-cols-[1.1fr_1fr] md:pt-24 md:pb-44">
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
-              Meditate. Breathe. Reset.
-            </h2>
-            <p className="text-white/60 text-xl max-w-md mx-auto">
-              Free on iOS and Android. No account, no subscription, no catch.
+            <h1 className="title text-5xl sm:text-6xl lg:text-7xl">Your pocket of peace.</h1>
+            <p className="mt-5 max-w-lg text-lg font-semibold text-pretty text-white/95 sm:text-xl">
+              A meditation timer and five breathing exercises matched to how you feel. Whether you have 2 minutes or 30.
+            </p>
+            <StoreButtons location="hero" className="mt-8" />
+            <p className="mt-5 text-lg font-bold">
+              Free, with no account.{" "}
+              <a href="#breathe" className="underline decoration-sun decoration-2 underline-offset-4">
+                Or take a breath right here.
+              </a>
             </p>
           </div>
-          <DownloadButtons variant="dark" size="lg" />
+          <Sun className="mx-auto w-64 sm:w-80 lg:w-96" preload />
+        </div>
+        <Hills />
+      </section>
+
+      <BreathingDemo />
+
+      {/* The app */}
+      <section className="bg-lavender py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="title max-w-2xl text-4xl sm:text-5xl">Three tabs. That’s the whole app.</h2>
+          <div className="-mx-4 mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto px-4 pb-12 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
+            {TABS.map((tab) => (
+              <article key={tab.title} className="flex w-64 shrink-0 snap-center flex-col md:w-auto">
+                <h3 className="title text-2xl text-violet">{tab.title}</h3>
+                <p className="mt-2 mb-6 max-w-sm font-semibold text-ink-soft">{tab.body}</p>
+                <Phone src={tab.src} alt={tab.alt} className="mt-auto max-w-64" />
+              </article>
+            ))}
+          </div>
         </div>
       </section>
+
+      {/* Guide */}
+      <section className="bg-apricot py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="title max-w-2xl text-4xl sm:text-5xl">New to meditation? You can’t do it wrong.</h2>
+          <dl className="mt-10 grid gap-8 md:grid-cols-3">
+            {GUIDE.map((g) => (
+              <div key={g.title} className="border-t-4 border-ink pt-4">
+                <dt className="title text-2xl">{g.title}</dt>
+                <dd className="mt-2 text-lg font-semibold text-ink/85">{g.body}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-10 text-lg font-semibold">
+            The full guide is built into the app.{" "}
+            <Link href="/blog/how-to-start-meditating" className="font-extrabold underline underline-offset-4">
+              Or read how to start on the blog.
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-16 bg-violet py-16 text-white sm:py-24">
+        <div className="mx-auto max-w-3xl px-4">
+          <h2 className="title text-4xl sm:text-5xl">Questions, answered calmly</h2>
+          <div className="mt-8 grid gap-3">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group rounded-2xl bg-dusk px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-extrabold [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span className="text-2xl text-sun transition-transform group-open:rotate-45" aria-hidden>
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2 font-semibold text-mist">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Download */}
+      <section id="download" className="sky relative isolate scroll-mt-16 overflow-hidden text-center text-white">
+        <Sparkles />
+        <div className="mx-auto max-w-3xl px-4 pt-16 pb-32 sm:pt-24 md:pb-44">
+          <Sun className="mx-auto w-44" />
+          <h2 className="title mt-10 text-5xl sm:text-6xl">Meditate. Breathe. Reset.</h2>
+          <p className="mt-4 text-lg font-semibold">Two quiet minutes is a good place to start.</p>
+          <StoreButtons location="download" className="mt-8 justify-center" />
+        </div>
+        <Hills />
+      </section>
+      <StickyCta />
     </>
+  );
+}
+
+function Sun({ className, preload = false }: { className: string; preload?: boolean }) {
+  return (
+    <div className={`relative ${className}`}>
+      <div className="absolute -inset-[14%] -z-10 animate-sun rounded-full bg-sun/35" aria-hidden />
+      <div className="absolute -inset-[6%] -z-10 animate-sun rounded-full bg-sun/50" aria-hidden />
+      <Image
+        src="/icon.png"
+        alt={preload ? "Sumaya’s puppy meditating on a purple cushion" : ""}
+        width={1024}
+        height={1024}
+        sizes="(min-width: 1024px) 384px, 320px"
+        preload={preload}
+        className="h-auto w-full rounded-full"
+      />
+    </div>
+  );
+}
+
+function Hills() {
+  return (
+    <svg
+      viewBox="0 0 1440 200"
+      preserveAspectRatio="none"
+      className="absolute inset-x-0 bottom-0 -z-10 h-24 w-full md:h-40"
+      aria-hidden
+    >
+      <path fill="#7a5596" d="M0 110 C220 30 420 40 660 100 S1150 150 1440 50 V200 H0Z" />
+      <path fill="#533f88" d="M0 150 C260 90 520 170 800 130 S1240 90 1440 130 V200 H0Z" />
+      <path fill="#33276b" d="M0 185 C340 130 640 200 960 170 S1320 160 1440 180 V200 H0Z" />
+    </svg>
+  );
+}
+
+function Sparkles() {
+  const sparkles = [
+    ["2%", "42%", 20, "0s"],
+    ["47%", "7%", 18, "1.4s"],
+    ["50%", "48%", 20, "2.6s"],
+    ["92%", "16%", 26, "0.8s"],
+    ["95%", "56%", 16, "3.4s"],
+  ] as const;
+  return (
+    <div className="pointer-events-none absolute inset-0 -z-10 hidden md:block" aria-hidden>
+      {sparkles.map(([left, top, size, delay]) => (
+        <svg
+          key={left}
+          viewBox="0 0 24 24"
+          width={size}
+          height={size}
+          className="absolute animate-twinkle fill-sun"
+          style={{ left, top, animationDelay: delay }}
+        >
+          <path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z" />
+        </svg>
+      ))}
+    </div>
   );
 }
