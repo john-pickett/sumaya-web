@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     ...blogEntries,
   ];
 }
