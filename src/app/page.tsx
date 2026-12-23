@@ -88,7 +88,7 @@ export default function HomePage() {
       {/* The app */}
       <section className="bg-lavender py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="title max-w-2xl text-4xl sm:text-5xl">Three tabs. That’s the whole app.</h2>
+          <h2 className="title max-w-2xl text-4xl sm:text-5xl">One simple idea. That’s the whole app.</h2>
           <div className="-mx-4 mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto px-4 pb-12 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
             {TABS.map((tab) => (
               <article key={tab.title} className="flex w-64 shrink-0 snap-center flex-col md:w-auto">
